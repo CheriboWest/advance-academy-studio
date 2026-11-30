@@ -1,0 +1,83 @@
+1
+00:00:00,073 --> 00:00:02,633
+Nếu bạn muốn làm Business Analyst
+tại UK
+
+2
+00:00:02,860 --> 00:00:04,100
+thì nghe mình nói nè:
+
+3
+00:00:04,120 --> 00:00:06,840
+bạn không cần giỏi Power BI,
+SQL hay Python trước đâu.
+
+4
+00:00:07,173 --> 00:00:08,133
+Là một career coach,
+
+5
+00:00:08,213 --> 00:00:12,247
+mình đã giúp các bạn du học sinh
+có việc BA tại UK trong 2 tháng
+
+6
+00:00:12,247 --> 00:00:13,440
+và đây là điều mình rút ra.
+
+7
+00:00:13,673 --> 00:00:15,093
+Ngoài kỹ năng kỹ thuật,
+
+8
+00:00:15,447 --> 00:00:17,767
+nhà tuyển dụng còn tìm kiếm
+5 kỹ năng cốt lõi.
+
+9
+00:00:18,060 --> 00:00:19,650
+Một: biết đặt đúng câu hỏi.
+
+10
+00:00:19,767 --> 00:00:21,593
+Hai: phát hiện chỗ kém hiệu quả.
+
+11
+00:00:21,787 --> 00:00:23,367
+Ba: xác định giải pháp.
+
+12
+00:00:23,467 --> 00:00:25,167
+Bốn: tìm ra nguyên nhân gốc rễ.
+
+13
+00:00:25,227 --> 00:00:27,317
+Và cuối cùng: giúp các team
+khác nhau cùng chung một hướng.
+
+14
+00:00:27,620 --> 00:00:28,990
+Kỹ năng kỹ thuật vẫn quan trọng,
+
+15
+00:00:29,100 --> 00:00:31,080
+nhưng nếu bạn giỏi 5 kỹ năng này
+
+16
+00:00:31,220 --> 00:00:33,920
+thì sẽ giúp bạn có việc
+Business Analyst tại UK.
+
+17
+00:00:34,100 --> 00:00:36,407
+Nếu bạn muốn tự xây
+portfolio Business Analysis,
+
+18
+00:00:36,707 --> 00:00:38,327
+hãy comment BA bên dưới,
+
+19
+00:00:38,327 --> 00:00:40,447
+mình sẽ gửi bạn framework
+làm mini-project thực tế.

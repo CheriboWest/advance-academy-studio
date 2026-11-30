@@ -34,6 +34,7 @@ This replaces the shared `input/ working/ output/` layout in section 22 of the m
 
 - All brand, subtitle, safe-zone, audio and export settings come from `brand/brand.json`. Never hard-code them in scripts.
 - Never modify anything in `brand/` originals or any `videos/*/raw/`. Never overwrite a previous `_vNN` output; bump the version.
+- Deleting is allowed only inside this project folder, and only for files Claude created (superseded test renders, temp files in `working/`). Move them to the Trash (`gio trash <file>`), never `rm`. Never delete anything in `raw/`, `brand/`, or a version the user has reviewed.
 - Footage stays on this machine. Ask before installing software, downloading models, or using paid APIs.
 - After each video, update its row in `videos.csv`.
 - Don't claim something works until it has been run and the output checked.

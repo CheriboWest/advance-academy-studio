@@ -12,6 +12,11 @@ videos/*/output/*
 references/*
 !references/.gitkeep
 
+# Final deliverables are versioned (raw footage and working files are not).
+# ponytail: plain git, ~50MB per video; move *.mp4 to Git LFS when the repo nears 1GB
+!videos/*/output/AA_*
+!videos/*/output/editing_summary.md
+
 # Local Python env
 .venv/
 __pycache__/
