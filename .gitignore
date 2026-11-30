@@ -11,3 +11,7 @@ videos/*/output/*
 *.mp3
 references/*
 !references/.gitkeep
+
+# Local Python env
+.venv/
+__pycache__/

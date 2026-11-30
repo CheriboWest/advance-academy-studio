@@ -6,7 +6,9 @@ AI video editing studio for Advance Academy short-form videos (9:16 Reels, Vietn
 
 ## Status
 
-Setup only. The Phase 1 pipeline (`tools/`, `/edit-video` skill) is **not built yet**. To build it, follow `docs/kickoff-prompt.md`.
+Phase 1 pipeline built and tested on one video (`videos/2026-11-30_BA`). Run `/edit-video <folder>` (see `.claude/skills/edit-video/SKILL.md`).
+Setup on a new machine: `python3 -m venv .venv && .venv/bin/pip install faster-whisper` (model small.en downloads on first run); needs ffmpeg with libass.
+Not built yet: logo overlay (no logo file), animations, music, B-roll.
 
 ## Layout
 
