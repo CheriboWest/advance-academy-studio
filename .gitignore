@@ -1,0 +1,13 @@
+# Media stays out of git (large, private)
+videos/*/raw/*
+videos/*/working/*
+videos/*/output/*
+!videos/_template/**
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.wav
+*.mp3
+references/*
+!references/.gitkeep

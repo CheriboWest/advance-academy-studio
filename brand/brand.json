@@ -1,0 +1,79 @@
+{
+  "brand": "Advance Academy",
+  "colors": {
+    "deep_teal": "#015A7A",
+    "white": "#FFFFFF",
+    "dark_ocean": "#003D54",
+    "soft_cyan": "#BDE9F2",
+    "off_white": "#F4F8FA",
+    "charcoal": "#172B36"
+  },
+  "fonts": {
+    "subtitle": "Be Vietnam Pro SemiBold",
+    "heading": "Inter Bold",
+    "support": "Be Vietnam Pro Medium",
+    "fallback": "Noto Sans",
+    "dir": "brand/fonts"
+  },
+  "logo": {
+    "original": "brand/logo/logo-original.png",
+    "transparent": null,
+    "max_width_px": 160
+  },
+  "canvas": { "width": 1080, "height": 1920 },
+  "safe_zone": { "left": 100, "right": 180, "top": 250, "bottom": 420 },
+  "subtitles": {
+    "font": "subtitle",
+    "size_px": 54,
+    "color": "white",
+    "highlight": "soft_cyan",
+    "align": "center",
+    "max_lines": 2,
+    "max_chars_per_line": 38,
+    "outline_px": 3,
+    "shadow_px": 2,
+    "position": "lower-middle, above safe_zone.bottom",
+    "mode": "phrase"
+  },
+  "lower_third": {
+    "background": "deep_teal",
+    "text": "white",
+    "accent": "soft_cyan",
+    "title": "UK Career Coach",
+    "subtitle": "Founder, Advance Academy",
+    "duration_s": 3.5,
+    "show_once": true
+  },
+  "cta": {
+    "background": "dark_ocean",
+    "keyword_color": "soft_cyan",
+    "text": "white",
+    "sync_to_speech": true
+  },
+  "animation": { "in_ms": 250, "out_ms": 200, "easing": "ease-out" },
+  "zoom": { "min": 1.03, "max": 1.12 },
+  "audio": {
+    "integrated_lufs": -15,
+    "true_peak_db": -1,
+    "sample_rate": 48000,
+    "crossfade_ms": 20,
+    "music": false
+  },
+  "export": {
+    "container": "mp4",
+    "video_codec": "libx264",
+    "crf": 20,
+    "pix_fmt": "yuv420p",
+    "color": "bt709",
+    "fps": "source",
+    "audio_codec": "aac",
+    "audio_bitrate": "192k",
+    "faststart": true,
+    "target_duration_s": [30, 45]
+  },
+  "naming": {
+    "final": "AA_{Topic}_{Detail}_VI_Final_v{NN}.mp4",
+    "srt": "AA_{Topic}_{Detail}_VI_Subtitles.srt",
+    "transcript": "AA_{Topic}_{Detail}_EN_Transcript.txt"
+  }
+}
