@@ -1,18 +1,23 @@
-# Editing summary – AA_BusinessAnalyst_5Skills_VI_Final_v04
+# Editing summary – AA_BusinessAnalyst_5Skills_VI_Final_v05
 
-**Final file:** `AA_BusinessAnalyst_5Skills_VI_Final_v04.mp4`
+**Final file:** `AA_BusinessAnalyst_5Skills_VI_Final_v05.mp4` (v04 = first review version)
 
 | | |
 |---|---|
 | Original duration | 54.5 s (4K HEVC, portrait, ~29.8 fps VFR) |
-| Final duration | 40.5 s (1080×1920, H.264 CRF 20, 30 fps, AAC 192k) |
+| Final duration | 43.3 s (1080×1920, H.264 CRF 20, 30 fps, AAC 192k) |
 | Loudness | −15.0 LUFS, true peak −1.0 dBTP (source was −26.4 LUFS) |
+
+## v05 changes (review round 1)
+- Opening headline card **Business Analyst Jobs in UK** (first 3 s).
+- The 5 core skills now appear as highlighted soft-cyan cards ("1/5 Đặt đúng câu hỏi" … "5/5 Kết nối các team") under a "5 KỸ NĂNG CỐT LÕI" title, switching as each skill is spoken.
+- All text bigger: subtitles 54 → 64 px, lower-third, CTA and graphics enlarged.
+- Ending no longer abrupt: kept "See you in the next one" + ~1.8 s tail (40.5 s → 43.3 s), CTA card held to the end.
 
 ## Cuts
 - Opening "Hey guys," removed → video opens straight on the hook *"If you want to land a business analyst role in the UK… you don't need to master Power BI, SQL or Python first."*
 - First take of "And the last one is…" removed (it was said twice).
 - False start "So if you want to build your own business…" (≈4 s) removed.
-- "See you in the next one" removed so the video ends on the CTA.
 - 16 pauses longer than 0.3 s tightened to ~0.2 s. Alternating 1.03× / 1.075× punch-in on each cut to hide jump cuts.
 
 ## Subtitles

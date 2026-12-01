@@ -1,6 +1,7 @@
 # Note for this video
 
 - Topic: Business Analyst – 5 core skills employers look for
+- Headline: Business Analyst Jobs in UK
 - Content category: Technical skills
 - Spoken CTA keyword: BA
 - Music: no

@@ -69,15 +69,19 @@ thì sẽ giúp bạn có việc
 Business Analyst tại UK.
 
 17
-00:00:34,100 --> 00:00:36,407
+00:00:34,367 --> 00:00:36,673
 Nếu bạn muốn tự xây
 portfolio Business Analysis,
 
 18
-00:00:36,707 --> 00:00:38,327
+00:00:36,973 --> 00:00:38,593
 hãy comment BA bên dưới,
 
 19
-00:00:38,327 --> 00:00:40,447
+00:00:38,593 --> 00:00:40,713
 mình sẽ gửi bạn framework
 làm mini-project thực tế.
+
+20
+00:00:40,807 --> 00:00:41,487
+Hẹn gặp lại bạn ở video sau nhé!

@@ -30,7 +30,7 @@ def tighten(keep, sil, max_pause, pad):
     for a, b in keep:
         cur = a
         for s, e in sil:
-            if e - s > max_pause and s + pad > cur and e - pad < b:
+            if e - s > max_pause and s + pad > cur and e + max_pause < b:  # a silence with no speech after it (ending tail) is kept
                 out.append([cur, s + pad])
                 cur = e - pad
         out.append([cur, b])
@@ -64,48 +64,70 @@ def ass_time(t):
 def build_ass(dec, subs, to_out, total):
     C, F, S = BRAND["colors"], BRAND["fonts"], BRAND["subtitles"]
     W, H = BRAND["canvas"]["width"], BRAND["canvas"]["height"]
-    sz, an, lt, cta = BRAND["safe_zone"], BRAND["animation"], BRAND["lower_third"], BRAND["cta"]
-    hl = ass_color(C[S["highlight"]])
-    white = ass_color(C[S["color"]])
-    dark = ass_color(C["charcoal"])
+    sz, an, lt, cta, hd, ls = (BRAND[k] for k in ("safe_zone", "animation", "lower_third", "cta", "headline", "list"))
+    col = lambda name, alpha=0: ass_color(C[name], alpha)
+    hl, white = col(S["highlight"]), col(S["color"])
     fad = f"\\fad({an['in_ms']},{an['out_ms']})"
+    pop = f"\\fscx85\\fscy85\\t(0,{an['in_ms']},\\fscx100\\fscy100)"
+    mark = lambda text, on, off: re.sub(r"\*(.+?)\*", lambda m: f"{{\\c{on}}}{m.group(1)}{{\\c{off}}}", text).replace("\n", "\\N")
+
+    def box(name, font, size, text, bg, pad, align=7):
+        return (name, F[font], size, col(text), col(bg), col(bg), 3, pad, 0, align, 0, 0, 0)
     styles = [
-        # Name, Font, Size, Primary, Outline, Back, Bold, BorderStyle, Outline, Shadow, Align, ML, MR, MV
-        ("Sub", F[S["font"]], S["size_px"], white, dark, ass_color(C["charcoal"], 0x60), 0, 1, S["outline_px"], S["shadow_px"], 2, sz["left"], sz["right"], sz["bottom"]),
-        ("LTTitle", F["heading"], 46, ass_color(C[lt["text"]]), ass_color(C[lt["background"]]), ass_color(C[lt["background"]]), 0, 3, 18, 0, 7, 0, 0, 0),
-        ("LTSub", F["support"], 34, ass_color(C[lt["accent"]]), ass_color(C[lt["background"]]), ass_color(C[lt["background"]]), 0, 3, 14, 0, 7, 0, 0, 0),
-        ("CTAKey", F["heading"], 76, ass_color(C[cta["text"]]), ass_color(C[cta["background"]]), ass_color(C[cta["background"]]), 0, 3, 22, 0, 5, 0, 0, 0),
-        ("CTASub", F["support"], 38, ass_color(C[cta["text"]]), ass_color(C[cta["background"]]), ass_color(C[cta["background"]]), 0, 3, 16, 0, 5, 0, 0, 0),
+        # Name, Font, Size, Primary, Outline, Back, BorderStyle, Outline, Shadow, Align, ML, MR, MV
+        ("Sub", F[S["font"]], S["size_px"], white, col("charcoal"), col("charcoal", 0x60), 1, S["outline_px"], S["shadow_px"], 2, sz["left"], sz["right"], sz["bottom"]),
+        box("Headline", hd["font"], hd["size_px"], hd["text"], hd["background"], 26, 8),
+        box("LTTitle", "heading", lt["title_size_px"], lt["text"], lt["background"], 18),
+        box("LTSub", "support", lt["subtitle_size_px"], lt["accent"], lt["background"], 14),
+        box("CTAKey", "heading", cta["keyword_size_px"], cta["text"], cta["background"], 22, 5),
+        box("CTASub", "support", cta["text_size_px"], cta["text"], cta["background"], 16, 5),
+        box("ListTitle", "heading", ls["title_size_px"], ls["text"], ls["background"], 16, 5),
+        box("ListItemOn", "heading", ls["item_size_px"], ls["active_text"], ls["active_background"], 20, 5),
     ]
-    lines = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 2", "ScaledBorderAndShadow: yes", "",
+    lines = ["[Script Info]", "ScriptType: v4.00+", f"PlayResX: {W}", f"PlayResY: {H}", "WrapStyle: 0", "ScaledBorderAndShadow: yes", "",
              "[V4+ Styles]",
              "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
              "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding"]
-    for n, font, size, pri, out, back, bold, bs, ol, sh, al, ml, mr, mv in styles:
-        lines.append(f"Style: {n},{font},{size},{pri},{pri},{out},{back},{bold},0,0,0,100,100,0,0,{bs},{ol},{sh},{al},{ml},{mr},{mv},1")
+    for n, font, size, pri, out, back, bs, ol, sh, al, ml, mr, mv in styles:
+        lines.append(f"Style: {n},{font},{size},{pri},{pri},{out},{back},0,0,0,0,100,100,0,0,{bs},{ol},{sh},{al},{ml},{mr},{mv},1")
     lines += ["", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
     ev = lambda st, en, style, text, layer=0: lines.append(f"Dialogue: {layer},{ass_time(st)},{ass_time(en)},{style},,0,0,0,,{text}")
 
     for s in subs:
-        text = re.sub(r"\*(.+?)\*", lambda m: f"{{\\c{hl}}}{m.group(1)}{{\\c{white}}}", s["text"]).replace("\n", "\\N")
-        ev(to_out(s["start"]), to_out(s["end"], False), "Sub", text)
+        ev(to_out(s["start"]), to_out(s["end"], False), "Sub", mark(s["text"], hl, white))
+
+    cx = (sz["left"] + W - sz["right"]) // 2
+    x = sz["left"] + 18
+    if "headline" in dec:  # big topic title over the opening seconds
+        h = dec["headline"]
+        t0 = to_out(h.get("at", 0))
+        ev(t0, t0 + h.get("duration_s", hd["duration_s"]), "Headline",
+           f"{{\\pos({cx},{sz['top']}){pop}{fad}}}" + mark(h["text"], col(hd["highlight"]), col(hd["text"])), 2)
 
     # Graphics sit above the subtitle block, inside the safe zone.
-    gy = H - sz["bottom"] - 2 * S["size_px"] - 230
+    gy = H - sz["bottom"] - 2 * S["size_px"] - 250
+    if "list" in dec:  # numbered key points: one big highlighted card per item, on the chest, never over the face
+        L = dec["list"]
+        end = to_out(L["end"], False)
+        ats = [to_out(i["at"]) for i in L["items"]]
+        n = len(ats)
+        ev(to_out(L["start"]), end, "ListTitle", f"{{\\pos({cx},{gy - ls['title_size_px'] - 46}){fad}}}{L['title']}", 1)
+        for i, (it, t_on) in enumerate(zip(L["items"], ats)):
+            t_off = ats[i + 1] if i + 1 < n else end
+            num = f"{{\\c{col(ls['number'])}}}{i + 1}/{n}{{\\c{col(ls['active_text'])}}}"
+            ev(t_on, t_off, "ListItemOn", f"{{\\pos({cx},{gy + 20}){pop}\\fad({an['in_ms']},{an['out_ms'] if i + 1 == n else 0})}}{num}  {it['text']}", 1)
+
     if "lower_third" in dec:
         t0 = to_out(dec["lower_third"]["at"])
-        x = sz["left"] + 18
-        mv = f"\\move({x - 60},{gy},{x},{gy},0,{an['in_ms']})"
-        ev(t0, t0 + lt["duration_s"], "LTTitle", f"{{{mv}{fad}}}{lt['title']}", 1)
-        mv2 = f"\\move({x - 60},{gy + 84},{x},{gy + 84},0,{an['in_ms']})"
-        ev(t0, t0 + lt["duration_s"], "LTSub", f"{{{mv2}{fad}}}{lt['subtitle']}", 1)
+        for style, dy in (("LTTitle", 0), ("LTSub", lt["title_size_px"] + 44)):
+            mv = f"\\move({x - 60},{gy + dy},{x},{gy + dy},0,{an['in_ms']})"
+            ev(t0, t0 + lt["duration_s"], style, f"{{{mv}{fad}}}{lt['title' if style == 'LTTitle' else 'subtitle']}", 1)
     if "cta" in dec:
         c = dec["cta"]
         t0, t1 = to_out(c["start"]), min(to_out(c["end"], False), total)
-        cx = (sz["left"] + W - sz["right"]) // 2
-        kw = f"COMMENT \"{{\\c{ass_color(C[cta['keyword_color']])}}}{c['keyword']}{{\\c{ass_color(C[cta['text']])}}}\""
-        ev(t0, t1, "CTAKey", f"{{\\pos({cx},{gy})\\fscx90\\fscy90\\t(0,{an['in_ms']},\\fscx100\\fscy100){fad}}}{kw}", 1)
-        ev(t0, t1, "CTASub", f"{{\\pos({cx},{gy + 100}){fad}}}{c['line']}", 1)
+        kw = f"COMMENT \"{{\\c{col(cta['keyword_color'])}}}{c['keyword']}{{\\c{col(cta['text'])}}}\""
+        ev(t0, t1, "CTAKey", f"{{\\pos({cx},{gy}){pop}{fad}}}{kw}", 1)
+        ev(t0, t1, "CTASub", f"{{\\pos({cx},{gy + cta['keyword_size_px'] + 40}){fad}}}{c['line']}", 1)
     return "\n".join(lines) + "\n"
 
 

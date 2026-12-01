@@ -13,12 +13,15 @@ Read the folder's `note.md` and `script.md` first. Apply "Learned preferences" i
    Words marked `(?)` are low confidence: resolve with script.md, otherwise flag them. Whisper stretches words over pauses and can hide repeats, so don't trust word ends near pauses.
 2. **Decide** → write `working/edit_decisions.json`:
    - `topic`, `detail` (file names), `keep` = coarse [start, end] source ranges. Open on the strongest hook; drop greetings, false starts, repeated takes, sign-offs after the CTA. Pauses longer than `max_pause_s` are tightened automatically.
+   - `headline` {text, at}: big opening card, from note.md "Headline" (`*word*` = accent colour, `\n` = line break). Always present.
+   - `list` {title, start, end, items: [{at, text}]}: whenever the speaker enumerates points; one card per item, switching at the moment each is spoken. Item text short (≤ 30 chars).
+   - Ending: keep the sign-off and the silence after it (≈2 s); the last keep range should run to the end of the footage or ~2 s past the last word.
    - `lower_third.at` (source time, early, when the speaker introduces themself), `cta` {keyword, line, start, end} exactly when the CTA is spoken; omit if there is none. Never invent an offer.
    - `color` (ffmpeg eq), `crop_anchor_y`, `en_fixes` (ASR mistakes only, never rewrite speech).
 3. **Translate** → `working/subs_vi.json`: [{start, end, text}] in source time, ≤38 chars/line, ≤2 lines (`\n`), `*word*` = highlight (sparingly: numbers, key terms, CTA keyword). Natural Vietnamese, keep career terms in English (§14), keep meaning and certainty.
 4. **Render**: `python3 tools/render.py <folder>` → new `output/AA_..._VI_Final_vNN.mp4` + SRT. Never delete or overwrite older versions.
 5. **Verify**:
-   - `python3 tools/qa.py <final.mp4> <times…>` must PASS; pass output times for hook, lower-third, a list item and CTA (`render.mapper` over `working/segments.json` converts source→output). Look at the contact sheet and at least one full-res frame (diacritics, safe zone, graphics).
+   - `python3 tools/qa.py <final.mp4> <times…>` must PASS; pass output times for hook, lower-third, a list item and CTA (`render.mapper` over `working/segments.json` converts source→output). Look at the contact sheet and at least one full-res frame (diacritics, safe zone, graphics). Graphics must not cover the face.
    - `.venv/bin/python tools/transcribe.py <folder> --final <final.mp4>` writes the EN transcript. Read it: any repeat or false start left → fix `keep`, re-render as a new version.
 6. **Deliver**: `output/editing_summary.md` (§24 deliverable 5: durations, cuts, hook, subtitles, graphics, audio, CTA, limitations, anything for the speaker to approve). Update the row in `videos.csv`. `--clean` renders a version without subtitles/graphics when asked.
 

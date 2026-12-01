@@ -20,20 +20,45 @@
     "transparent": null,
     "max_width_px": 160
   },
-  "canvas": { "width": 1080, "height": 1920 },
-  "safe_zone": { "left": 100, "right": 180, "top": 250, "bottom": 420 },
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "safe_zone": {
+    "left": 100,
+    "right": 180,
+    "top": 250,
+    "bottom": 420
+  },
   "subtitles": {
     "font": "subtitle",
-    "size_px": 54,
+    "size_px": 64,
     "color": "white",
     "highlight": "soft_cyan",
     "align": "center",
     "max_lines": 2,
-    "max_chars_per_line": 38,
+    "max_chars_per_line": 34,
     "outline_px": 3,
     "shadow_px": 2,
-    "position": "lower-middle, above safe_zone.bottom",
+    "position": "bottom edge at canvas.height - safe_zone.bottom",
     "mode": "phrase"
+  },
+  "headline": {
+    "font": "heading",
+    "size_px": 112,
+    "text": "white",
+    "background": "deep_teal",
+    "highlight": "soft_cyan",
+    "duration_s": 3.0
+  },
+  "list": {
+    "title_size_px": 44,
+    "item_size_px": 60,
+    "background": "deep_teal",
+    "text": "white",
+    "number": "deep_teal",
+    "active_background": "soft_cyan",
+    "active_text": "charcoal"
   },
   "lower_third": {
     "background": "deep_teal",
@@ -42,16 +67,27 @@
     "title": "UK Career Coach",
     "subtitle": "Founder, Advance Academy",
     "duration_s": 3.5,
-    "show_once": true
+    "show_once": true,
+    "title_size_px": 56,
+    "subtitle_size_px": 40
   },
   "cta": {
     "background": "dark_ocean",
     "keyword_color": "soft_cyan",
     "text": "white",
-    "sync_to_speech": true
+    "sync_to_speech": true,
+    "keyword_size_px": 88,
+    "text_size_px": 46
   },
-  "animation": { "in_ms": 250, "out_ms": 200, "easing": "ease-out" },
-  "zoom": { "min": 1.03, "max": 1.12 },
+  "animation": {
+    "in_ms": 250,
+    "out_ms": 200,
+    "easing": "ease-out"
+  },
+  "zoom": {
+    "min": 1.03,
+    "max": 1.12
+  },
   "audio": {
     "integrated_lufs": -15,
     "true_peak_db": -1,
@@ -69,7 +105,10 @@
     "audio_codec": "aac",
     "audio_bitrate": "192k",
     "faststart": true,
-    "target_duration_s": [30, 45]
+    "target_duration_s": [
+      30,
+      45
+    ]
   },
   "naming": {
     "final": "AA_{Topic}_{Detail}_VI_Final_v{NN}.mp4",

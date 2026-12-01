@@ -43,4 +43,9 @@ This replaces the shared `input/ working/ output/` layout in section 22 of the m
 
 Add the user's feedback here after each review round, so later videos apply it automatically.
 
-- (none yet)
+Round 1 feedback (2026-12-01, BA video). Apply to every video:
+
+- **Opening headline**: every video opens with a big headline card (first ~3 s) saying what the video is about, e.g. "Business Analyst Jobs in UK". Short, in English, ≤ 2 lines. Take it from `note.md` ("Headline"); if empty, propose one. → `headline` in edit_decisions.json.
+- **Key points stand out**: when the speaker lists points ("5 core skills", "3 mistakes"…), show them as highlighted on-screen cards in a different colour (soft cyan card, "n/N" counter, list title above), switching as each point is spoken, influencer style. → `list` in edit_decisions.json. Graphics must never cover the face: keep them on the chest area just above the subtitles.
+- **Bigger text**: subtitles and all graphics were too small. Sizes now live in `brand/brand.json` (subtitles 64 px, headline 112 px, CTA keyword 88 px…). Don't go smaller.
+- **Don't end abruptly**: keep the sign-off ("See you in the next one") and ~2 s of tail after the last word, with the CTA card held to the end. Don't cut right after the CTA.
