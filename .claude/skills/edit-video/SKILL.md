@@ -28,4 +28,6 @@ Read the folder's `note.md` and `script.md` first. Apply "Learned preferences" i
    - `.venv/bin/python tools/transcribe.py <folder> --final <final.mp4>` writes the EN transcript. Read it: any repeat or false start left → fix `keep`, re-render as a new version.
 6. **Deliver**: `output/editing_summary.md` (§24 deliverable 5: durations, cuts, hook, subtitles, graphics, audio, CTA, limitations, anything for the speaker to approve). Update the row in `videos.csv`. `--clean` renders a version without subtitles/graphics when asked.
 
-Never publish or upload. Report only what you ran and checked.
+7. **Save to GitHub when approved**: as soon as the user approves a version ("OK", "looks good", "approved"…), set its `videos.csv` status to `approved`, then `git add -A && git commit -m "<Topic>: approved vNN"` and `git push`. Don't ask again; the approval is the go-ahead. Don't push unapproved renders. Pushing to this private repo is the only upload allowed.
+
+Never publish to social media or any other site. Report only what you ran and checked.

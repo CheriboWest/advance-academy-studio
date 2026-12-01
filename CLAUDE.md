@@ -37,7 +37,7 @@ This replaces the shared `input/ working/ output/` layout in section 22 of the m
 - Never modify anything in `brand/` originals or any `videos/*/raw/`. Never overwrite a previous `_vNN` output; bump the version.
 - Deleting is allowed only inside this project folder, and only for files Claude created (superseded test renders, temp files in `working/`). Move them to the Trash (`gio trash` on Linux, `trash`/Finder on Mac, Recycle Bin on Windows), never `rm`. Never delete anything in `raw/`, `brand/`, or a version the user has reviewed.
 - Footage stays on this machine. Ask before installing software, downloading models, or using paid APIs.
-- After each video, update its row in `videos.csv`.
+- After each video, update its row in `videos.csv`. When the user approves a version, commit and push it to GitHub without asking again (see the /edit-video skill, step 7).
 - Don't claim something works until it has been run and the output checked.
 
 ## Learned preferences

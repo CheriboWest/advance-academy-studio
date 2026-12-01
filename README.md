@@ -149,11 +149,9 @@ Claude saves it as a permanent rule, so you never have to repeat it.
 
 ## Part 4. Save and share
 
-When you're happy with a video, type:
+When you're happy with a video, just tell Claude **"OK, approved"**. Claude saves it to GitHub automatically: the finished video, subtitles and summary. The editor sees it at **https://github.com/CheriboWest/advance-academy-studio**.
 
-> Commit and push this video to GitHub.
-
-The finished video, subtitles and summary are then saved online. The editor sees them at **https://github.com/CheriboWest/advance-academy-studio**.
+The first few times, Claude may ask permission to upload (`git push`). Click **Allow**. To stop being asked, see "Stop the upload question" below.
 
 **Your original recording never leaves your computer.** Only the finished files are uploaded.
 
@@ -163,6 +161,12 @@ The finished video, subtitles and summary are then saved online. The editor sees
 3. If **Pull origin** appears, click it.
 
 Or tell Claude: **"Get the latest changes from GitHub."**
+
+**Stop the upload question (optional, one time).** Open the file `.claude/settings.local.json` in the project folder with TextEdit (Mac) or Notepad (Windows). If the file doesn't exist, ask Claude to create it, then check it yourself. Make it look like this, and save:
+
+```json
+{ "permissions": { "allow": ["Bash(git push origin main)", "Bash(git push)"] } }
+```
 
 ---
 
@@ -175,7 +179,7 @@ Or tell Claude: **"Get the latest changes from GitHub."**
 | Change something | `0:12 …` (time + what to change) |
 | Make it a rule for all videos | `From now on, always …` |
 | Get the version without subtitles | `Make a clean version without subtitles.` |
-| Save to GitHub | `Commit and push this video to GitHub.` |
+| Approve and save to GitHub | `OK, approved.` |
 | Get the editor's updates | `Get the latest changes from GitHub.` |
 | See all videos and their status | `Show me videos.csv as a table.` |
 
