@@ -7,6 +7,7 @@ description: Edit one Advance Academy video folder end to end (cut, 9:16, Vietna
 
 Scripts do the technical work; you do the judgement. Settings come only from `brand/brand.json`.
 Read in `docs/master-instructions.md` only what you need: §11 hook, §12 pacing, §14 subtitles, §19 CTA, §20 category, §21 limits, §25 QA.
+If the user gives a video file instead of a folder: copy `videos/_template/` to `videos/<YYYY-MM-DD>_<Topic>/`, copy (never move) the file into `raw/`, and fill `note.md` from what they said (headline, CTA keyword, category).
 Read the folder's `note.md` and `script.md` first. Apply "Learned preferences" in CLAUDE.md.
 
 1. **Transcribe**: `.venv/bin/python tools/transcribe.py <folder>` → read `working/transcript.txt`.
