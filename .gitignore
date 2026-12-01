@@ -11,6 +11,8 @@ videos/*/output/*
 *.mp3
 references/*
 !references/.gitkeep
+inbox/*
+!inbox/.gitkeep
 
 # Final deliverables are versioned (raw footage and working files are not).
 # ponytail: plain git, ~50MB per video; move *.mp4 to Git LFS when the repo nears 1GB

@@ -18,6 +18,7 @@ brand/                brand.json (all brand + export settings), logo/, fonts/   
 tools/                shared pipeline scripts (probe, transcribe, render, subtitles, QA)
 templates/            shared lower-third / CTA / subtitle styles
 references/           reference clips and screenshots the user supplies
+inbox/                drop new recordings here; /edit-video moves them into videos/<folder>/raw/
 videos/<YYYY-MM-DD>_<Topic>/   one folder per video
     raw/              original footage (read-only, never overwrite)
     script.md         reference script (recording is the source of truth)
